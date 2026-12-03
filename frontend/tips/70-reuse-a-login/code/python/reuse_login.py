@@ -22,7 +22,7 @@ def session_cookie():
 def driver(session_cookie):
     driver = webdriver.Firefox()
     # A cookie can only be added for the site of the current page
-    driver.get(BASE_URL)
+    driver.get(f'{BASE_URL}/favicon.ico')
     driver.add_cookie({'name': session_cookie['name'], 'value': session_cookie['value']})
     yield driver
     driver.quit()

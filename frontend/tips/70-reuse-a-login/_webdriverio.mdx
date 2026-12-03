@@ -19,8 +19,10 @@ browser. WebdriverIO keeps the same browser for all the tests of the file, so it
 ### Starting Each Test Logged In
 
 The `beforeEach` hook (lines 18 to 23) starts a fresh browser for each test with `browser.reloadSession()`, without the
-cookies of the login. Then it opens the site, because a cookie can only be added for the site of the current page, and
-adds the session cookie with `setCookies`. The browser now sends it, so the site sees the user as logged in.
+cookies of the login. Then it opens `/favicon.ico`, because a cookie can only be added for the site of the current page.
+The site sends a new session cookie with every response, and a full page makes the browser ask for its icon in the
+background, so the answer could come late and replace the cookie we add. `/favicon.ico` loads nothing else. Then it adds
+the session cookie with `setCookies`. The browser now sends it, so the site sees the user as logged in.
 
 ### The Tests
 

@@ -39,8 +39,9 @@ The suite logs in through the form once, before the tests, and keeps the session
 browser, adds the cookie, and goes straight to the page it tests, already logged in.
 
 - **Selenium**, Selenide, WebdriverIO and Vibium read the session cookie after the login, and add it to the browser of
-  each test. With Selenium, a cookie can only be added for the site of the current page, so the test opens the site
-  first.
+  each test. With Selenium, a cookie can only be added for the site of the current page, so the test opens a page of
+  the site first. It opens `/favicon.ico`, which loads nothing else: the site sends a new session cookie with every
+  response, and a late answer for the icon of a full page could replace the cookie we add.
 - **Playwright** saves the whole storage state of the browser context (cookies and local storage) with
   `storageState()`, and starts the context of each test with it.
 
