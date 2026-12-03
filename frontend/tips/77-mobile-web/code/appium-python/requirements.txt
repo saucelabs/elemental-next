@@ -1,2 +1,2 @@
-Appium-Python-Client==6.5.2
+Appium-Python-Client==6.7.0
 pytest==9.2.0
