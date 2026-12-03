@@ -35,7 +35,7 @@ namespace csharp
         {
             _driver = new FirefoxDriver();
             // A cookie can only be added for the site of the current page
-            _driver.Navigate().GoToUrl(BaseUrl);
+            _driver.Navigate().GoToUrl($"{BaseUrl}/favicon.ico");
             _driver.Manage().Cookies.AddCookie(new Cookie(_sessionCookie.Name, _sessionCookie.Value));
         }
 

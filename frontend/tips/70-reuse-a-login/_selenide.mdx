@@ -18,10 +18,12 @@ Selenide's driver (`getWebDriver()`). Then it closes that browser.
 
 ### Starting Each Test Logged In
 
-The `addTheSessionCookie` method (lines 32 to 37) starts a fresh browser for each test: Selenide starts it when the
-test opens the first page. It opens the site first, because a cookie can only be added for the site of the current
-page, and then adds the session cookie with `addCookie`, with its name and value. The browser now sends the session
-cookie, so the site sees the user as logged in. The `tearDown` method (lines 39 to 42) closes the browser.
+The `addTheSessionCookie` method (lines 32 to 37) starts a fresh browser for each test: Selenide starts it when the test
+opens the first page. It opens `/favicon.ico` first, because a cookie can only be added for the site of the current
+page. The site sends a new session cookie with every response, and a full page makes the browser ask for its icon in the
+background, so the answer could come late and replace the cookie we add. `/favicon.ico` loads nothing else. Then it adds
+the session cookie with `addCookie`, with its name and value. The browser now sends the session cookie, so the site sees
+the user as logged in. The `tearDown` method (lines 39 to 42) closes the browser.
 
 ### The Tests
 

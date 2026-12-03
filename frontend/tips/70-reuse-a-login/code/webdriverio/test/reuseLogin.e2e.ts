@@ -18,7 +18,7 @@ describe('Reuse a login', () => {
     beforeEach(async () => {
         // Starts a fresh browser. A cookie can only be added for the site of the current page
         await browser.reloadSession();
-        await browser.url(BASE_URL);
+        await browser.url(`${BASE_URL}/favicon.ico`);
         await browser.setCookies({name: sessionCookie.name, value: sessionCookie.value});
     });
 

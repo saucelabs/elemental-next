@@ -14,10 +14,12 @@ The `log_in` method (lines 8 to 17) runs once: line 37 calls it before the tests
 
 ### Starting Each Test Logged In
 
-The `setup` method (lines 19 to 24) starts a fresh browser for each test. It opens the site first, because a cookie
-can only be added for the site of the current page, and then adds the session cookie with `add_cookie`, with its name
-and value. The browser now sends the session cookie, so the site sees the user as logged in. The `teardown` method
-(lines 26 to 28) quits the browser, and `run` (lines 30 to 35) calls them around each test.
+The `setup` method (lines 19 to 24) starts a fresh browser for each test. It opens `/favicon.ico` first, because a
+cookie can only be added for the site of the current page. The site sends a new session cookie with every response, and
+a full page makes the browser ask for its icon in the background, so the answer could come late and replace the cookie
+we add. `/favicon.ico` loads nothing else. Then it adds the session cookie with `add_cookie`, with its name and value.
+The browser now sends the session cookie, so the site sees the user as logged in. The `teardown` method (lines 26 to 28)
+quits the browser, and `run` (lines 30 to 35) calls them around each test.
 
 ### The Tests
 

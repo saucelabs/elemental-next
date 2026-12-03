@@ -24,7 +24,7 @@ describe("Reuse a login", function () {
     beforeEach(async function () {
         driver = await new Builder().forBrowser("firefox").build();
         // A cookie can only be added for the site of the current page
-        await driver.get(BASE_URL);
+        await driver.get(`${BASE_URL}/favicon.ico`);
         await driver.manage().addCookie({name: sessionCookie.name, value: sessionCookie.value});
     });
 
