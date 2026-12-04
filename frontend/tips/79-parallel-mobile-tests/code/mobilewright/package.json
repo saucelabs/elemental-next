@@ -8,8 +8,8 @@
     "test": "mobilewright test"
   },
   "devDependencies": {
-    "@mobilewright/test": "0.0.73",
-    "@saucelabs/mobilewright-driver": "0.0.7",
-    "mobilewright": "0.0.73"
+    "@mobilewright/test": "1.0.0",
+    "@saucelabs/mobilewright-driver": "0.1.0",
+    "mobilewright": "1.0.0"
   }
 }
