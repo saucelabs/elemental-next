@@ -19,7 +19,7 @@
         <dependency>
             <groupId>com.saucelabs.visual</groupId>
             <artifactId>java-client</artifactId>
-            <version>0.23.1</version>
+            <version>0.23.2</version>
             <scope>test</scope>
         </dependency>
         <dependency>
