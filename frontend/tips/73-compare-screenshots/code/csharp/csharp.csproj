@@ -8,8 +8,8 @@
       <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
       <PackageReference Include="MSTest.TestAdapter" Version="4.5.2" />
       <PackageReference Include="MSTest.TestFramework" Version="4.5.2" />
-      <PackageReference Include="SkiaSharp" Version="4.157.0" />
-      <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.157.0" />
+      <PackageReference Include="SkiaSharp" Version="4.159.0" />
+      <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.159.0" />
       <PackageReference Include="Selenium.Support" Version="4.54.0" />
       <PackageReference Include="Selenium.WebDriver" Version="4.54.0" />
     </ItemGroup>
