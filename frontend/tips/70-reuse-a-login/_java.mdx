@@ -18,10 +18,12 @@ it closes that browser.
 
 ### Starting Each Test Logged In
 
-The `beforeEach` method (lines 33 to 39) starts a fresh browser for each test. It opens the site first, because a
-cookie can only be added for the site of the current page, and then adds the session cookie with `addCookie`, with its
-name and value. The browser now sends the session cookie, so the site sees the user as logged in. The `afterEach`
-method (lines 41 to 46) quits the browser.
+The `beforeEach` method (lines 33 to 39) starts a fresh browser for each test. It opens `/favicon.ico` first, because a
+cookie can only be added for the site of the current page. The site sends a new session cookie with every response, and
+a full page makes the browser ask for its icon in the background, so the answer could come late and replace the cookie
+we add. `/favicon.ico` loads nothing else. Then it adds the session cookie with `addCookie`, with its name and value.
+The browser now sends the session cookie, so the site sees the user as logged in. The `afterEach` method (lines 41 to
+46) quits the browser.
 
 ### The Tests
 
