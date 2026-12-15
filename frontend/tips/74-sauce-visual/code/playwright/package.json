@@ -8,6 +8,6 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
-    "@saucelabs/visual-playwright": "0.8.0"
+    "@saucelabs/visual-playwright": "0.9.0"
   }
 }
