@@ -6,7 +6,7 @@
 
     <ItemGroup>
       <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
-      <PackageReference Include="Microsoft.Playwright.MSTest.v4" Version="1.65.2" />
+      <PackageReference Include="Microsoft.Playwright.MSTest.v4" Version="1.66.0" />
       <PackageReference Include="SkiaSharp" Version="4.159.0" />
       <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.159.0" />
       <PackageReference Include="MSTest.TestAdapter" Version="4.5.2" />
