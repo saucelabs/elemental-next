@@ -72,8 +72,8 @@ public class RestApisTest {
         // The cookie header looks like "rack.session=<value>; path=/; ...", so we keep the value
         String cookie = response.headers().firstValue("Set-Cookie").orElseThrow().split(";")[0];
         String value = cookie.substring(cookie.indexOf('=') + 1);
-        // The browser accepts cookies only for the site it shows, so we open a page of the site first
-        driver.get(BASE_URL + "/login");
+        // The browser accepts cookies only for the site it shows, so we open its icon, which loads nothing else
+        driver.get(BASE_URL + "/favicon.ico");
         driver.manage().addCookie(new Cookie("rack.session", value));
         driver.get(BASE_URL + "/secure");
         Assertions.assertEquals(user, loggedInUser());
