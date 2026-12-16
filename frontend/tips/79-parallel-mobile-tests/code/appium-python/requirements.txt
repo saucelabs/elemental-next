@@ -1,3 +1,3 @@
-Appium-Python-Client==6.7.7
+Appium-Python-Client==6.7.8
 pytest==9.2.0
 pytest-xdist==3.9.0
