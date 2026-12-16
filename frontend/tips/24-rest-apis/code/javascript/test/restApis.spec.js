@@ -52,8 +52,8 @@ describe("Test setup with a REST API", function () {
         // The cookie header looks like "rack.session=<value>; path=/; ...", so we keep the value
         const cookie = response.headers.get("set-cookie").split(";")[0];
         const value = cookie.slice(cookie.indexOf("=") + 1);
-        // The browser accepts cookies only for the site it shows, so we open a page of the site first
-        await driver.get(`${BASE_URL}/login`);
+        // The browser accepts cookies only for the site it shows, so we open its icon, which loads nothing else
+        await driver.get(`${BASE_URL}/favicon.ico`);
         await driver.manage().addCookie({name: "rack.session", value});
         await driver.get(`${BASE_URL}/secure`);
         assert.strictEqual(await loggedInUser(), user);
