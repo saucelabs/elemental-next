@@ -6,8 +6,8 @@
 
     <ItemGroup>
       <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
-      <PackageReference Include="MSTest.TestAdapter" Version="4.5.2" />
-      <PackageReference Include="MSTest.TestFramework" Version="4.5.2" />
+      <PackageReference Include="MSTest.TestAdapter" Version="4.5.3" />
+      <PackageReference Include="MSTest.TestFramework" Version="4.5.3" />
       <PackageReference Include="SkiaSharp" Version="4.159.0" />
       <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.159.0" />
       <PackageReference Include="Selenium.Support" Version="4.55.0" />
