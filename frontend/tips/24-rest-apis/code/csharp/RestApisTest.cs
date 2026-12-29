@@ -61,8 +61,8 @@ namespace csharp
             // The cookie header looks like "rack.session=<value>; path=/; ...", so we keep the value
             var cookie = response.Headers.GetValues("Set-Cookie").First().Split(';')[0];
             var value = cookie[(cookie.IndexOf('=') + 1)..];
-            // The browser accepts cookies only for the site it shows, so we open a page of the site first
-            _driver.Navigate().GoToUrl($"{BaseUrl}/login");
+            // The browser accepts cookies only for the site it shows, so we open its icon, which loads nothing else
+            _driver.Navigate().GoToUrl($"{BaseUrl}/favicon.ico");
             _driver.Manage().Cookies.AddCookie(new Cookie("rack.session", value));
             _driver.Navigate().GoToUrl($"{BaseUrl}/secure");
             Assert.AreEqual(_user, LoggedInUser());
