@@ -5,4 +5,4 @@ vibium-linux-arm64==26.11.16; sys_platform == 'linux' and platform_machine == 'a
 vibium-linux-x64==26.11.16; sys_platform == 'linux' and platform_machine == 'x86_64'
 vibium-win32-x64==26.11.16; sys_platform == 'win32' and platform_machine == 'AMD64'
 pytest==9.2.0
-pytest-xdist==3.8.0
+pytest-xdist==3.9.0

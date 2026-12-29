@@ -21,9 +21,11 @@ Chrome. The `afterEach` method (lines 36 to 43) quits the browser and deletes th
 `logInWithANewUser` (lines 59 to 66) opens the login page, types the user name and the password, submits the form, and checks the name in the
 secure area.
 
-`skipTheLoginForm` (lines 68 to 80) posts the same JSON to `/api/sessions`, and takes the value of the
-`rack.session` cookie from the `Set-Cookie` header. The browser accepts cookies only for the site it shows, so the test opens the login page first, adds the cookie, and
-then opens the secure area directly.
+`skipTheLoginForm` (lines 68 to 80) posts the same JSON to `/api/sessions`, and takes the value of the `rack.session`
+cookie from the `Set-Cookie` header. The browser accepts cookies only for the site it shows, so the test opens
+`/favicon.ico` first, which loads nothing else. The site sends a new session cookie with every response, and a full page
+makes the browser ask for its icon in the background, so that late answer could replace the cookie we add. Then the test
+adds the cookie, and then opens the secure area directly.
 
 ### Executing the Test
 
