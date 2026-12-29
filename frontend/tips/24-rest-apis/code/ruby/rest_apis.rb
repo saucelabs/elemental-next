@@ -55,8 +55,8 @@ run do
   expect(response.code).to eql('200')
   # The cookie header looks like "rack.session=<value>; path=/; ...", so we keep the value
   value = response['Set-Cookie'].split(';').first.split('=', 2).last
-  # The browser accepts cookies only for the site it shows, so we open a page of the site first
-  @driver.get "#{BASE_URL}/login"
+  # The browser accepts cookies only for the site it shows, so we open its icon, which loads nothing else
+  @driver.get "#{BASE_URL}/favicon.ico"
   @driver.manage.add_cookie(name: 'rack.session', value: value)
   @driver.get "#{BASE_URL}/secure"
   expect(logged_in_user).to eql(@user)

@@ -32,7 +32,7 @@ public class ReuseLoginTest {
     @BeforeEach
     void addTheSessionCookie() {
         // A cookie can only be added for the site of the current page
-        open(BASE_URL);
+        open(BASE_URL + "/favicon.ico");
         getWebDriver().manage().addCookie(new Cookie(sessionCookie.getName(), sessionCookie.getValue()));
     }
 

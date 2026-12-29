@@ -19,7 +19,7 @@ end
 def setup
   @driver = Selenium::WebDriver.for(:firefox)
   # A cookie can only be added for the site of the current page
-  @driver.get BASE_URL
+  @driver.get "#{BASE_URL}/favicon.ico"
   @driver.manage.add_cookie(name: SESSION_COOKIE[:name], value: SESSION_COOKIE[:value])
 end
 

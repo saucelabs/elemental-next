@@ -23,8 +23,10 @@ The first test (lines 41 to 47) opens the login page, types the user name and th
 secure area.
 
 The second test (lines 49 to 60) posts the same JSON to `/api/sessions`, and takes the value of the `rack.session`
-cookie from the `set-cookie` header. The browser accepts cookies only for the site it shows, so the test opens the login page first, adds the cookie, and
-then opens the secure area directly.
+cookie from the `set-cookie` header. The browser accepts cookies only for the site it shows, so the test opens
+`/favicon.ico` first, which loads nothing else. The site sends a new session cookie with every response, and a full page
+makes the browser ask for its icon in the background, so that late answer could replace the cookie we add. Then the test
+adds the cookie, and then opens the secure area directly.
 
 ### Executing the Test
 
