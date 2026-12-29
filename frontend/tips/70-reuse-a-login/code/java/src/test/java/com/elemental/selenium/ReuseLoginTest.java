@@ -34,7 +34,7 @@ public class ReuseLoginTest {
     public void beforeEach() {
         driver = new FirefoxDriver();
         // A cookie can only be added for the site of the current page
-        driver.get(BASE_URL);
+        driver.get(BASE_URL + "/favicon.ico");
         driver.manage().addCookie(new Cookie(sessionCookie.getName(), sessionCookie.getValue()));
     }
 

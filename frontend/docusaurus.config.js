@@ -192,6 +192,20 @@ const config = {
                 }
             }
         },
+        // Old URLs that people still visit. The site is on GitHub Pages, so each one is an HTML page that redirects.
+        ['@docusaurus/plugin-client-redirects', {
+            redirects: [
+                {from: '/docs/chrome-driver/29-chrome-driver', to: '/tips/29-chrome-driver'},
+                {from: '/tips/32-xpath-vs-css', to: '/tips/32-css-vs-xpath'},
+                {from: '/tips/33-xpath-vs-css-revisited', to: '/tips/33-css-vs-xpath-2'},
+                {from: '/tips/34-xpath-vs-css-revisited-2', to: '/tips/34-css-vs-xpath-3'},
+                {from: '/tips/52-grid', to: '/tips/52-how-to-use-selenium-grid'},
+                {from: '/tips/javascript-alerts/_python', to: '/tips/51-javascript-alerts'},
+                {from: '/tips/how-to-press-keyboard-keys/_java', to: '/tips/61-keyboard-keys'},
+                {from: '/tips/right-click/_java', to: '/tips/63-right-click'},
+                {from: '/tips/mobile/_ruby', to: '/tips/30-mobile'},
+            ],
+        }],
     ],
 
     themeConfig:
