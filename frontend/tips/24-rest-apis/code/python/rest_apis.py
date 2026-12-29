@@ -44,8 +44,8 @@ def test_log_in_with_a_new_user(driver, user):
 def test_skip_the_login_form(driver, user):
     response = requests.post(f'{BASE_URL}/api/sessions', json={'username': user, 'password': PASSWORD})
     assert response.status_code == 200
-    # The browser accepts cookies only for the site it shows, so we open a page of the site first
-    driver.get(f'{BASE_URL}/login')
+    # The browser accepts cookies only for the site it shows, so we open its icon, which loads nothing else
+    driver.get(f'{BASE_URL}/favicon.ico')
     driver.add_cookie({'name': 'rack.session', 'value': response.cookies['rack.session']})
     driver.get(f'{BASE_URL}/secure')
     assert logged_in_user(driver) == user
