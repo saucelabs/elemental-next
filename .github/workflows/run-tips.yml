@@ -109,6 +109,6 @@ jobs:
         if: inputs.language == 'ruby'
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '4.0'
+          ruby-version: '4.1'
       - name: Run tests
         run: .github/scripts/run-tips.sh "${{ inputs.language }}" '${{ needs.select.outputs.dirs }}'
